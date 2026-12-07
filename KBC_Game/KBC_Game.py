@@ -1,4 +1,5 @@
 import random
+import os
 
 ques = [
 
@@ -536,6 +537,7 @@ used_5050 = False
 used_phone = False
 used_flip = False
 for i in range(0, len(ques)):
+    os.system('cls' if os.name == 'nt' else 'clear')
     str1 = "KAUN BANEGA CROREPATI"
     str2 = "LIFELINES"
     current_ques_index = random.randrange(len(ques[i]))
@@ -557,11 +559,11 @@ for i in range(0, len(ques)):
     print(f"D. {current_ques[4]}")
 
     while True:
-        user_input = input("Enter \n 'A': to give answer \n 'B': to take lifeline \n 'C': to quit\n").upper()
+        user_input = input("\nEnter \n 'A': to give answer \n 'B': to take lifeline \n 'C': to quit\n> ").upper()
 
         if user_input == "A":
             while True:
-                user_ans = input("Enter your answer:").upper()
+                user_ans = input("Enter your answer: ").upper()
                 print("")
                 if user_ans in valid_options:
                     break
@@ -578,6 +580,8 @@ for i in range(0, len(ques)):
                     confirmed_prize = 320000
                     if i == len(ques) - 1:
                         print("Congratulations! You won", prize[i], "rupees")
+                if i != len(ques) - 1:
+                    input("Press Enter for next question...")
                 break  
             else:
                 print("wrong answer")
