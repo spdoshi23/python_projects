@@ -561,14 +561,15 @@ for i in range(0, len(ques)):
 
         if user_input == "A":
             while True:
-                user_ans = input("Enter your answer: ").upper()
+                user_ans = input("Enter your answer:").upper()
+                print("")
                 if user_ans in valid_options:
                     break
                 else:
                     print("Invalid input! Enter from:", valid_options)
 
             if user_ans == current_ans:
-                print(prize[i], "rupees won!!!")
+                print(prize[i], "rupees won!!!\n")
                 if i >= 0 and i <= 3:
                     confirmed_prize = 0
                 elif i >= 4 and i <= 8:
@@ -586,7 +587,7 @@ for i in range(0, len(ques)):
 
         elif user_input == "B":
             if used_5050 and used_phone and used_flip:
-                print("No lifelines left!")
+                print("No lifelines left!\n")
                 continue
             print("---------------------------------------------------")
             print(str2.center(50))
@@ -598,7 +599,7 @@ for i in range(0, len(ques)):
                 print("3. Flip Question")
 
             life_choice = input("Choose lifeline (1, 2, or 3): ")
-
+            print("")
             # 1. 50-50
             if life_choice == "1" and not used_5050:
                 used_5050 = True
